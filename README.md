@@ -144,7 +144,7 @@ An interactive Power BI dashboard was developed to monitor Zippto's night-delive
 
 The dashboard provides a consolidated view of order performance, financial KPIs, city comparisons, weekly trends and hour-band contribution.
 
-**Dashboard file:** `Zippto_Night_Owl_Dashboard.pbix`
+**Dashboard file:** `(https://datastudio.google.com/u/0/reporting/dcc39617-3971-4a1d-857a-58e86e8aff3c/page/nw5FG)`
 
 *The Power BI Desktop file is available locally. A published Power BI Service URL has not been confirmed.*
 
