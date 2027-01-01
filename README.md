@@ -6,7 +6,7 @@ An end-to-end data analytics project evaluating the financial viability of Zippt
 
 Zippto launched a midnight delivery service across four cities: Bengaluru, Mumbai, Gurugram, and Hyderabad.
 
-To understand whether this initiative creates sustainable customer habits or increases operational losses, this project analyses eight weeks of order data and evaluates a randomized free-delivery experiment.
+This project analyses eight weeks of order data to understand whether the initiative creates sustainable customer habits or increases operational losses. It also evaluates a randomized free-delivery experiment to measure its impact on customer ordering frequency, conversion, and profitability.
 
 The analysis focuses on:
 
@@ -20,10 +20,10 @@ The analysis focuses on:
 ## 🎯 Business Objectives
 
 1. Evaluate the unit economics of midnight delivery.
-2. Identify cities and time periods with weaker contribution margins.
+2. Identify cities with weaker contribution margins.
 3. Measure the impact of free delivery on customer conversion and order frequency.
-4. Understand whether the increase in order frequency translates into better profitability.
-5. Build an interactive Power BI dashboard for business monitoring.
+4. Understand whether increased order frequency translates into better profitability.
+5. Build an interactive Looker Studio dashboard for business monitoring.
 6. Recommend whether Zippto should expand, modify, or restrict its night-delivery strategy.
 
 ## 🗂️ Dataset Overview
@@ -61,6 +61,7 @@ Key cleaning activities included:
 - Validated missing delivery-duration values across order statuses.
 
 **Final cleaned dataset:**
+
 - 335,647 non-test records.
 - 316,981 delivered orders.
 - 8,661 cancelled orders.
@@ -122,40 +123,74 @@ The experiment included 42,000 assigned customers.
 
 **Conclusion:** Free delivery increased ordering activity but did not improve overall conversion and reduced variable contribution per customer.
 
-## 📈 Power BI Dashboard
+## 📈 Looker Studio Dashboard
 
-An interactive Power BI dashboard was developed to monitor Zippto's night-delivery performance and experiment results.
+An interactive **single-page Looker Studio dashboard** was developed to monitor Zippto's night-delivery performance and experiment results.
+
+### Dashboard Title
+
+**ZIPPTO NIGHT OWL | MIDNIGHT ECONOMICS**
+
+### Connected Data Sources
+
+- `Zippto_Night_Owl_Data` — Main order-level dataset.
+- `Experiment_Assignment` — Free-delivery experiment assignment data.
+- `Cost_Rider_By_Hour` — Hour-wise rider cost data.
+- `Stores_Data` — Store-level information.
 
 ### Dashboard Features
 
-- KPI cards for Variable Contribution, Total GMV, Net Revenue and Total Orders.
-- AOV, Night Contribution per Order, Day Contribution per Order and Night Repeat Rate.
-- Hour-band performance comparison.
-- City-wise order analysis.
-- Weekly order trends.
-- Experiment-group filtering.
-- Interactive slicers for:
-  - Hour Band
-  - Week Label
-  - Experiment Group
-  - City
+**1. KPI Overview**
 
-### Dashboard Preview
+- Total Launch Orders: 173,726
+- Night Orders: 29,343
+- Night AOV: ₹475.08
+- Night Order Share: 16.90%
 
-The dashboard provides a consolidated view of order performance, financial KPIs, city comparisons, weekly trends and hour-band contribution.
+**2. Day vs Night Order Comparison**
 
-**Dashboard file:** `(https://datastudio.google.com/u/0/reporting/dcc39617-3971-4a1d-857a-58e86e8aff3c/page/nw5FG)`
+Compares order volumes across daytime and nighttime periods.
 
+**3. Weekly Night Order Trend**
+
+Tracks night-order volume throughout the eight-week launch period.
+
+**4. City-wise Night Order Analysis**
+
+Compares night-order volumes across Bengaluru, Mumbai, Gurugram, and Hyderabad.
+
+**5. Free Delivery Experiment Analysis**
+
+Compares experiment assignment counts:
+
+- Control: 20,902 customers.
+- Free Delivery: 21,098 customers.
+
+Also visualizes Night Orders per Assigned Customer:
+
+- Control: 0.6501
+- Free Delivery: 0.7467
+
+**6. Interactive Filters**
+
+- Date Range
+- Hour Band
+- City
+
+The dashboard consolidates launch KPIs, order trends, city-level demand and experiment outcomes into one interactive executive view.
+
+**Dashboard:** [Open Zippto Night Owl — Looker Studio](https://datastudio.google.com/u/0/reporting/dcc39617-3971-4a1d-857a-58e86e8aff3c/page/nw5FG)
+
+*Note: The Looker Studio dashboard displays a calculated night-order share of 16.90%, while the Python analysis reports 16.89%. The small difference is retained transparently.*
 
 ## 🛠️ Tools & Technologies
 
 - **Python:** Data cleaning, transformation and analysis
 - **Pandas & NumPy:** Data manipulation and numerical calculations
 - **SciPy / Statistical Testing:** Experiment evaluation and significance testing
-- **Power BI:** Interactive dashboard development
-- **DAX:** KPI and business measure calculations
-- **Power Query:** Data preparation and transformation
+- **Looker Studio:** Interactive dashboard development
 - **Google Colab:** Notebook-based analysis
+- **SQL:** Data querying and analysis
 - **Git & GitHub:** Version control and project documentation
 
 ## 💡 Business Recommendations
@@ -187,7 +222,7 @@ Zippto-Night-Owl/
 │   └── Zippto_Night_Owl.ipynb
 │
 ├── dashboard/
-│   └── Zippto_Night_Owl_Dashboard.pbix
+│   └── Looker_Studio_Dashboard_Link.txt
 │
 ├── report/
 │   └── Zippto_Night_Owl_Final_Report.pdf
